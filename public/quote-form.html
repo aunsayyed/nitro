@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Instant Price Now</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #ffffff; color: #0f172a; }
+    .nitro-form { width: 100%; max-width: 100%; padding: 30px 20px; }
+    .nitro-form-inner { max-width: 700px; margin: 0 auto; }
+    .nitro-title { font-size: 26px; font-weight: 800; text-align: center; margin-bottom: 6px; color: #0f172a; }
+    .nitro-subtitle { font-size: 14px; color: #64748b; text-align: center; margin-bottom: 30px; }
+    .nitro-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+    .nitro-row-3 { grid-template-columns: repeat(3, 1fr); }
+    .nitro-row-4 { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 768px) { .nitro-row, .nitro-row-3, .nitro-row-4 { grid-template-columns: 1fr; } .nitro-title { font-size: 22px; } }
+    .nitro-field { display: flex; flex-direction: column; }
+    .nitro-label { font-size: 13px; font-weight: 600; color: #0f172a; margin-bottom: 5px; }
+    .nitro-input { width: 100%; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14px; color: #0f172a; background: #f8fafc; transition: all 0.2s; }
+    .nitro-input:focus { outline: none; border-color: #89bd23; background: #ffffff; }
+    .nitro-input::placeholder { color: #94a3b8; }
+    .nitro-vehicle-box { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+    .nitro-vehicle-select { flex: 1; padding: 8px 10px; border: none; background: transparent; font-size: 14px; color: #0f172a; cursor: pointer; }
+    .nitro-vehicle-select:focus { outline: none; }
+    .nitro-qty-controls { display: flex; align-items: center; gap: 6px; }
+    .nitro-qty-btn { width: 32px; height: 32px; border: 1px solid #e2e8f0; background: #ffffff; border-radius: 6px; font-size: 16px; cursor: pointer; color: #0f172a; }
+    .nitro-qty-btn:hover { background: #f1f5f9; border-color: #89bd23; }
+    .nitro-qty-value { font-weight: 700; font-size: 15px; min-width: 28px; text-align: center; }
+    .nitro-btn { width: 100%; padding: 14px 20px; background: #89bd23; color: #ffffff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+    .nitro-btn:hover { background: #7aad1a; }
+    .nitro-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .nitro-btn-outline { background: transparent; border: 2px solid #e2e8f0; color: #64748b; margin-top: 10px; }
+    .nitro-btn-outline:hover { border-color: #89bd23; color: #89bd23; background: transparent; }
+    .nitro-back { background: none; border: none; color: #64748b; font-size: 13px; cursor: pointer; margin-bottom: 16px; display: flex; align-items: center; gap: 5px; }
+    .nitro-back:hover { color: #0f172a; }
+    .nitro-price-card { background: linear-gradient(135deg, #89bd23 0%, #6b9c1a 100%); border-radius: 14px; padding: 24px; color: #ffffff; margin-bottom: 20px; position: relative; overflow: hidden; }
+    .nitro-price-card::before { content: ''; position: absolute; top: -50%; right: -20%; width: 150px; height: 150px; background: rgba(255,255,255,0.1); border-radius: 50%; }
+    .nitro-price-card-content { position: relative; z-index: 1; }
+    .nitro-route-display { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; font-size: 16px; font-weight: 600; flex-wrap: wrap; }
+    .nitro-route-arrow { width: 32px; height: 32px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .nitro-big-price { text-align: center; font-size: 40px; font-weight: 800; margin-bottom: 4px; }
+    .nitro-price-label-center { text-align: center; font-size: 12px; opacity: 0.9; }
+    .nitro-vehicle-summary { text-align: center; font-size: 14px; opacity: 0.9; margin-top: 8px; }
+    .nitro-features { display: flex; justify-content: center; gap: 20px; margin-top: 12px; font-size: 13px; opacity: 0.95; flex-wrap: wrap; }
+    .nitro-features span { display: flex; align-items: center; gap: 5px; }
+    .nitro-breakdown { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .nitro-breakdown-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; color: #475569; }
+    .nitro-breakdown-row.total-row { border-top: 2px solid #e2e8f0; margin-top: 8px; padding-top: 12px; font-weight: 700; color: #0f172a; font-size: 16px; }
+    .nitro-eft-banner { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 1px solid #6ee7b7; border-radius: 10px; padding: 16px; margin-bottom: 16px; text-align: center; }
+    .nitro-eft-title { font-size: 14px; font-weight: 700; color: #059669; margin-bottom: 4px; }
+    .nitro-eft-price { font-size: 22px; font-weight: 800; color: #047857; }
+    .nitro-eft-note { font-size: 12px; color: #059669; margin-top: 4px; }
+    .nitro-error { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; display: none; }
+    .nitro-error.visible { display: block; }
+    .nitro-loading { text-align: center; padding: 20px; display: none; }
+    .nitro-loading.visible { display: block; }
+    .nitro-spinner { border: 3px solid #f3f3f3; border-top: 3px solid #89bd23; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 0 auto 10px; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .nitro-section-title { font-size: 15px; font-weight: 700; color: #0f172a; margin: 24px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
+    .nitro-section-title:first-of-type { margin-top: 0; }
+    .nitro-success-box { text-align: center; padding: 40px 20px; }
+    .nitro-success-icon { width: 80px; height: 80px; background: #dcfce7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+    .nitro-success-icon svg { width: 40px; height: 40px; color: #16a34a; }
+    .nitro-success-title { font-size: 24px; font-weight: 800; margin-bottom: 12px; color: #0f172a; }
+    .nitro-success-text { font-size: 15px; color: #64748b; line-height: 1.6; max-width: 400px; margin: 0 auto 24px; }
+    .nitro-contact-info { background: #f8fafc; border-radius: 10px; padding: 16px; margin-top: 20px; }
+    .nitro-contact-info p { font-size: 13px; color: #64748b; margin-bottom: 8px; }
+    .nitro-contact-info a { color: #0284c7; font-weight: 600; text-decoration: none; }
+    .pac-container { z-index: 10000 !important; }
+  </style>
+</head>
+<body>
+  <div class="nitro-form">
+    <div class="nitro-form-inner">
+      
+      <!-- STEP 1: Quote Form -->
+      <div id="step1">
+        <h1 class="nitro-title">Get Instant Price Now</h1>
+        <p class="nitro-subtitle">Fast, reliable vehicle transport across Canada</p>
+        
+        <div class="nitro-error" id="errorMessage"></div>
+        
+        <div class="nitro-row nitro-row-3">
+          <div class="nitro-field"><label class="nitro-label">Full Name *</label><input type="text" class="nitro-input" id="name" placeholder="John Smith" required></div>
+          <div class="nitro-field"><label class="nitro-label">Email *</label><input type="email" class="nitro-input" id="email" placeholder="john@example.com" required></div>
+          <div class="nitro-field"><label class="nitro-label">Phone *</label><input type="tel" class="nitro-input" id="phone" placeholder="(555) 123-4567" required></div>
+        </div>
+        
+        <div class="nitro-row">
+          <div class="nitro-field"><label class="nitro-label">Pickup City *</label><input type="text" class="nitro-input" id="pickupCity" placeholder="Type city name..." required></div>
+          <div class="nitro-field"><label class="nitro-label">Delivery City *</label><input type="text" class="nitro-input" id="dropoffCity" placeholder="Type city name..." required></div>
+        </div>
+        
+        <label class="nitro-label">Vehicle Type</label>
+        <div class="nitro-vehicle-box">
+          <select class="nitro-vehicle-select" id="vehicleType">
+            <option value="Sedan">Sedan / Coupe</option>
+            <option value="SUV">SUV / Crossover</option>
+            <option value="Pickup">Pickup Truck (+$300)</option>
+            <option value="Large SUV">Large SUV (+$300)</option>
+            <option value="Van">Van / Minivan (+$400)</option>
+            <option value="Large Truck">Large Truck (+$400)</option>
+          </select>
+          <div class="nitro-qty-controls">
+            <button type="button" class="nitro-qty-btn" id="minusBtn">-</button>
+            <span class="nitro-qty-value" id="qty">1</span>
+            <button type="button" class="nitro-qty-btn" id="plusBtn">+</button>
+          </div>
+        </div>
+        
+        <div class="nitro-row" style="margin-bottom: 16px;">
+          <div class="nitro-field"><label class="nitro-label">Preferred Ship Date *</label><input type="date" class="nitro-input" id="shipDate" required></div>
+        </div>
+        
+        <div class="nitro-loading" id="loading"><div class="nitro-spinner"></div><p>Calculating your quote...</p></div>
+        
+        <button type="button" class="nitro-btn" id="getPriceBtn">Get My Price</button>
+      </div>
+      
+      <!-- STEP 2: Price Display -->
+      <div id="step2" style="display: none;">
+        <button type="button" class="nitro-back" id="backBtn1"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg> Back</button>
+        
+        <div class="nitro-price-card">
+          <div class="nitro-price-card-content">
+            <div class="nitro-route-display"><span id="pickupDisplay">Toronto</span><div class="nitro-route-arrow"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><span id="dropoffDisplay">Vancouver</span></div>
+            <div class="nitro-big-price" id="totalDisplay">$0.00</div>
+            <p class="nitro-price-label-center">Total including tax & fees</p>
+            <p class="nitro-vehicle-summary" id="vehicleDisplay">1x Sedan</p>
+            <div class="nitro-features">
+              <span>✓ Insurance Included</span>
+              <span>✓ Up to 100lbs of Luggage</span>
+              <span>✓ Door-to-Door</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="nitro-breakdown">
+          <div class="nitro-breakdown-row"><span>Base Rate</span><span id="bdBaseRate">$0.00</span></div>
+          <div class="nitro-breakdown-row" id="bdPickupRow" style="display:none;"><span id="bdPickupLabel">Pickup Surcharge</span><span id="bdPickupSurcharge">$0.00</span></div>
+          <div class="nitro-breakdown-row" id="bdDropoffRow" style="display:none;"><span id="bdDropoffLabel">Delivery Surcharge</span><span id="bdDropoffSurcharge">$0.00</span></div>
+          <div class="nitro-breakdown-row" id="bdVehicleRow" style="display:none;"><span>Vehicle Surcharge</span><span id="bdVehicleSurcharge">$0.00</span></div>
+          <div class="nitro-breakdown-row"><span>Subtotal</span><span id="bdSubtotal">$0.00</span></div>
+          <div class="nitro-breakdown-row"><span id="bdTaxLabel">Tax</span><span id="bdTax">$0.00</span></div>
+          <div class="nitro-breakdown-row"><span>Processing Fee (3.5%)</span><span id="bdProcessingFee">$0.00</span></div>
+          <div class="nitro-breakdown-row total-row"><span>Total</span><span id="bdTotal">$0.00</span></div>
+        </div>
+        
+        <div class="nitro-eft-banner">
+          <div class="nitro-eft-title">Save 3.5% with EFT / E-Transfer!</div>
+          <div class="nitro-eft-price" id="bdEftPrice">$0.00</div>
+          <div class="nitro-eft-note">Pay by bank transfer and skip the processing fee</div>
+        </div>
+        
+        <button type="button" class="nitro-btn" id="proceedBtn">Proceed to Book</button>
+        <button type="button" class="nitro-btn nitro-btn-outline" id="callBtn" onclick="window.location.href='tel:416-639-5999'">Call Us: 416-639-5999</button>
+      </div>
+      
+      <!-- STEP 3: Booking Details -->
+      <div id="step3" style="display: none;">
+        <button type="button" class="nitro-back" id="backBtn2"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg> Back</button>
+        
+        <h1 class="nitro-title">Complete Your Booking</h1>
+        <p class="nitro-subtitle">Please provide vehicle and address details</p>
+        
+        <div class="nitro-error" id="errorMessage2"></div>
+        
+        <div class="nitro-section-title">Vehicle Information</div>
+        <div class="nitro-row nitro-row-4">
+          <div class="nitro-field"><label class="nitro-label">Year *</label><input type="text" class="nitro-input" id="vehicleYear" placeholder="2024" required></div>
+          <div class="nitro-field"><label class="nitro-label">Make *</label><input type="text" class="nitro-input" id="vehicleMake" placeholder="Toyota" required></div>
+          <div class="nitro-field"><label class="nitro-label">Model *</label><input type="text" class="nitro-input" id="vehicleModel" placeholder="Camry" required></div>
+          <div class="nitro-field"><label class="nitro-label">VIN</label><input type="text" class="nitro-input" id="vehicleVin" placeholder="Optional"></div>
+        </div>
+        
+        <div class="nitro-section-title">Pickup Details</div>
+        <div class="nitro-row">
+          <div class="nitro-field"><label class="nitro-label">Address *</label><input type="text" class="nitro-input" id="pickupAddress" placeholder="123 Main St, City, Province" required></div>
+          <div class="nitro-field"><label class="nitro-label">Contact Name *</label><input type="text" class="nitro-input" id="pickupContact" placeholder="Contact name" required></div>
+        </div>
+        <div class="nitro-row">
+          <div class="nitro-field"><label class="nitro-label">Phone *</label><input type="tel" class="nitro-input" id="pickupPhone" placeholder="(555) 123-4567" required></div>
+        </div>
+        
+        <div class="nitro-section-title">Drop-off Details</div>
+        <div class="nitro-row">
+          <div class="nitro-field"><label class="nitro-label">Address *</label><input type="text" class="nitro-input" id="dropoffAddress" placeholder="456 Oak Ave, City, Province" required></div>
+          <div class="nitro-field"><label class="nitro-label">Contact Name *</label><input type="text" class="nitro-input" id="dropoffContact" placeholder="Contact name" required></div>
+        </div>
+        <div class="nitro-row">
+          <div class="nitro-field"><label class="nitro-label">Phone *</label><input type="tel" class="nitro-input" id="dropoffPhone" placeholder="(555) 123-4567" required></div>
+        </div>
+        
+        <div class="nitro-loading" id="loading2"><div class="nitro-spinner"></div><p>Submitting your booking...</p></div>
+        
+        <button type="button" class="nitro-btn" id="requestBookBtn" style="margin-top: 20px;">Request to Book</button>
+      </div>
+      
+      <!-- STEP 4: Success -->
+      <div id="step4" style="display: none;">
+        <div class="nitro-success-box">
+          <div class="nitro-success-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <h2 class="nitro-success-title">Booking Request Received!</h2>
+          <p class="nitro-success-text">Our team will contact you shortly to coordinate your shipment. You will receive an invoice and agreement by email.</p>
+          <div class="nitro-contact-info">
+            <p>Questions? Call us at <a href="tel:416-639-5999">416-639-5999</a></p>
+          </div>
+          <button type="button" class="nitro-btn" style="margin-top: 20px;" onclick="location.reload()">Get Another Quote</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDVgPY94hnJfvSEFBjROWQN5P8YsmMCf3s&libraries=places&callback=initAutocomplete" async defer></script>
+  
+  <script>
+    var API_BASE = 'https://auto-booker-hub--aunsayyed.replit.app';
+    var currentPricing = null;
+    var currentQuoteId = null;
+    var vehicleQty = 1;
+    var formData = {};
+
+    var shipDateInput = document.getElementById('shipDate');
+    if (shipDateInput) {
+      var today = new Date().toISOString().split('T')[0];
+      shipDateInput.setAttribute('min', today);
+    }
+
+    function initAutocomplete() {
+      var options = { componentRestrictions: { country: 'ca' }, types: ['(cities)'] };
+      var pickupInput = document.getElementById('pickupCity');
+      var dropoffInput = document.getElementById('dropoffCity');
+      
+      var pickupAuto = new google.maps.places.Autocomplete(pickupInput, options);
+      var dropoffAuto = new google.maps.places.Autocomplete(dropoffInput, options);
+      
+      pickupAuto.addListener('place_changed', function() {
+        var place = pickupAuto.getPlace();
+        if (place && place.name) pickupInput.value = place.name;
+      });
+      
+      dropoffAuto.addListener('place_changed', function() {
+        var place = dropoffAuto.getPlace();
+        if (place && place.name) dropoffInput.value = place.name;
+      });
+    }
+
+    function formatCurrency(amount) {
+      return '$' + parseFloat(amount).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function extractCityName(fullPlace) {
+      return fullPlace ? fullPlace.split(',')[0].trim() : '';
+    }
+
+    function showError(id, msg) {
+      var el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.add('visible');
+    }
+
+    function hideError(id) {
+      document.getElementById(id).classList.remove('visible');
+    }
+
+    function goToStep(step) {
+      document.getElementById('step1').style.display = step === 1 ? 'block' : 'none';
+      document.getElementById('step2').style.display = step === 2 ? 'block' : 'none';
+      document.getElementById('step3').style.display = step === 3 ? 'block' : 'none';
+      document.getElementById('step4').style.display = step === 4 ? 'block' : 'none';
+    }
+
+    function changeQty(delta) {
+      vehicleQty = Math.max(1, Math.min(10, vehicleQty + delta));
+      document.getElementById('qty').textContent = vehicleQty;
+    }
+
+    async function getPrice() {
+      hideError('errorMessage');
+      
+      formData.name = document.getElementById('name').value.trim();
+      formData.email = document.getElementById('email').value.trim();
+      formData.phone = document.getElementById('phone').value.trim();
+      formData.pickupCity = extractCityName(document.getElementById('pickupCity').value);
+      formData.dropoffCity = extractCityName(document.getElementById('dropoffCity').value);
+      formData.vehicleType = document.getElementById('vehicleType').value;
+      formData.shipDate = document.getElementById('shipDate').value;
+      
+      if (!formData.name) { showError('errorMessage', 'Please enter your full name'); return; }
+      if (!formData.email || formData.email.indexOf('@') === -1) { showError('errorMessage', 'Please enter a valid email'); return; }
+      if (!formData.phone || formData.phone.length < 10) { showError('errorMessage', 'Please enter a valid phone number'); return; }
+      if (!formData.pickupCity) { showError('errorMessage', 'Please enter a pickup city'); return; }
+      if (!formData.dropoffCity) { showError('errorMessage', 'Please enter a delivery city'); return; }
+      if (!formData.shipDate) { showError('errorMessage', 'Please select a preferred ship date'); return; }
+      
+      document.getElementById('loading').classList.add('visible');
+      document.getElementById('getPriceBtn').disabled = true;
+      
+      try {
+        var response = await fetch(API_BASE + '/api/calculate-price', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pickupCity: formData.pickupCity, dropoffCity: formData.dropoffCity, vehicleType: formData.vehicleType })
+        });
+        
+        var data = await response.json();
+        
+        if (!response.ok || !data.supported) {
+          throw new Error(data.error || 'Unable to calculate price for this route. Please call us for a quote.');
+        }
+        
+        currentPricing = data.pricing;
+        
+        var baseRate = currentPricing.baseRate * vehicleQty;
+        var pickupSurcharge = currentPricing.pickupSurcharge || 0;
+        var dropoffSurcharge = currentPricing.dropoffSurcharge || 0;
+        var vehicleSurcharge = (currentPricing.vehicleSurcharge || 0) * vehicleQty;
+        var subtotal = baseRate + pickupSurcharge + dropoffSurcharge + vehicleSurcharge;
+        var tax = subtotal * currentPricing.taxRate;
+        var processingFee = (subtotal + tax) * 0.035;
+        var total = subtotal + tax + processingFee;
+        
+        formData.subtotal = subtotal;
+        formData.taxAmount = tax;
+        formData.processingFee = processingFee;
+        formData.total = total;
+        
+        var quoteResponse = await fetch(API_BASE + '/api/quotes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            phone: formData.phone,
+            pickupCity: formData.pickupCity,
+            dropoffCity: formData.dropoffCity,
+            vehicleType: vehicleQty > 1 ? vehicleQty + 'x ' + formData.vehicleType : formData.vehicleType,
+            shipDate: formData.shipDate ? new Date(formData.shipDate).toISOString() : undefined,
+            subtotal: subtotal.toFixed(2),
+            taxAmount: tax.toFixed(2),
+            processingFee: processingFee.toFixed(2),
+            total: total.toFixed(2),
+            isQuoteOnly: true
+          })
+        });
+        
+        var quoteData = await quoteResponse.json();
+        currentQuoteId = quoteData.id;
+        
+        document.getElementById('pickupDisplay').textContent = formData.pickupCity;
+        document.getElementById('dropoffDisplay').textContent = formData.dropoffCity;
+        document.getElementById('vehicleDisplay').textContent = vehicleQty > 1 ? vehicleQty + 'x ' + formData.vehicleType : formData.vehicleType;
+        document.getElementById('totalDisplay').textContent = formatCurrency(total);
+        
+        document.getElementById('bdBaseRate').textContent = formatCurrency(baseRate);
+        
+        if (pickupSurcharge > 0) {
+          document.getElementById('bdPickupRow').style.display = 'flex';
+          document.getElementById('bdPickupSurcharge').textContent = formatCurrency(pickupSurcharge);
+        } else {
+          document.getElementById('bdPickupRow').style.display = 'none';
+        }
+        
+        if (dropoffSurcharge > 0) {
+          document.getElementById('bdDropoffRow').style.display = 'flex';
+          document.getElementById('bdDropoffSurcharge').textContent = formatCurrency(dropoffSurcharge);
+        } else {
+          document.getElementById('bdDropoffRow').style.display = 'none';
+        }
+        
+        if (vehicleSurcharge > 0) {
+          document.getElementById('bdVehicleRow').style.display = 'flex';
+          document.getElementById('bdVehicleSurcharge').textContent = formatCurrency(vehicleSurcharge);
+        } else {
+          document.getElementById('bdVehicleRow').style.display = 'none';
+        }
+        
+        document.getElementById('bdSubtotal').textContent = formatCurrency(subtotal);
+        document.getElementById('bdTaxLabel').textContent = currentPricing.taxName + ' (' + (currentPricing.taxRate * 100).toFixed(1) + '%)';
+        document.getElementById('bdTax').textContent = formatCurrency(tax);
+        document.getElementById('bdProcessingFee').textContent = formatCurrency(processingFee);
+        document.getElementById('bdTotal').textContent = formatCurrency(total);
+        
+        var eftPrice = subtotal + tax;
+        document.getElementById('bdEftPrice').textContent = formatCurrency(eftPrice);
+        
+        goToStep(2);
+        
+      } catch (error) {
+        showError('errorMessage', error.message);
+      } finally {
+        document.getElementById('loading').classList.remove('visible');
+        document.getElementById('getPriceBtn').disabled = false;
+      }
+    }
+
+    async function submitBooking() {
+      hideError('errorMessage2');
+      
+      var year = document.getElementById('vehicleYear').value.trim();
+      var make = document.getElementById('vehicleMake').value.trim();
+      var model = document.getElementById('vehicleModel').value.trim();
+      var vin = document.getElementById('vehicleVin').value.trim();
+      var pickupAddress = document.getElementById('pickupAddress').value.trim();
+      var pickupContact = document.getElementById('pickupContact').value.trim();
+      var pickupPhone = document.getElementById('pickupPhone').value.trim();
+      var dropoffAddress = document.getElementById('dropoffAddress').value.trim();
+      var dropoffContact = document.getElementById('dropoffContact').value.trim();
+      var dropoffPhone = document.getElementById('dropoffPhone').value.trim();
+      
+      if (!year || !make || !model) { showError('errorMessage2', 'Please fill in vehicle year, make and model'); return; }
+      if (!pickupAddress || !pickupContact || !pickupPhone) { showError('errorMessage2', 'Please fill in all pickup details'); return; }
+      if (!dropoffAddress || !dropoffContact || !dropoffPhone) { showError('errorMessage2', 'Please fill in all drop-off details'); return; }
+      
+      document.getElementById('loading2').classList.add('visible');
+      document.getElementById('requestBookBtn').disabled = true;
+      
+      try {
+        var response = await fetch(API_BASE + '/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerName: formData.name,
+            customerEmail: formData.email,
+            customerPhone: formData.phone,
+            pickupCity: formData.pickupCity,
+            dropoffCity: formData.dropoffCity,
+            vehicleType: vehicleQty > 1 ? vehicleQty + 'x ' + formData.vehicleType : formData.vehicleType,
+            vehicleYear: year,
+            vehicleMake: make,
+            vehicleModel: model,
+            vehicleVin: vin,
+            pickupAddress: pickupAddress,
+            pickupContactName: pickupContact,
+            pickupContactPhone: pickupPhone,
+            dropoffAddress: dropoffAddress,
+            dropoffContactName: dropoffContact,
+            dropoffContactPhone: dropoffPhone,
+            shipDate: formData.shipDate ? new Date(formData.shipDate).toISOString() : undefined,
+            subtotal: formData.subtotal.toFixed(2),
+            taxAmount: formData.taxAmount.toFixed(2),
+            processingFee: formData.processingFee.toFixed(2),
+            total: formData.total.toFixed(2),
+            isQuoteOnly: false,
+            quoteId: currentQuoteId
+          })
+        });
+        
+        if (!response.ok) {
+          throw new Error('Failed to submit booking. Please try again or call us.');
+        }
+        
+        goToStep(4);
+        
+      } catch (error) {
+        showError('errorMessage2', error.message);
+      } finally {
+        document.getElementById('loading2').classList.remove('visible');
+        document.getElementById('requestBookBtn').disabled = false;
+      }
+    }
+
+    document.getElementById('getPriceBtn').addEventListener('click', getPrice);
+    document.getElementById('backBtn1').addEventListener('click', function() { goToStep(1); });
+    document.getElementById('backBtn2').addEventListener('click', function() { goToStep(2); });
+    document.getElementById('proceedBtn').addEventListener('click', function() { goToStep(3); });
+    document.getElementById('requestBookBtn').addEventListener('click', submitBooking);
+    document.getElementById('minusBtn').addEventListener('click', function() { changeQty(-1); });
+    document.getElementById('plusBtn').addEventListener('click', function() { changeQty(1); });
+  </script>
+</body>
+</html>

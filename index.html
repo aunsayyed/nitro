@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+
+    <meta property="og:title" content="AutoTransport - Reliable Vehicle Shipping" />
+    <meta property="og:description" content="Get an instant quote and book your vehicle transport online. Safe, reliable, and nationwide coverage." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://replit.com/public/images/opengraph.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@replit" />
+    <meta name="twitter:title" content="AutoTransport - Reliable Vehicle Shipping" />
+    <meta name="twitter:description" content="Get an instant quote and book your vehicle transport online. Safe, reliable, and nationwide coverage." />
+    <meta name="twitter:image" content="https://replit.com/public/images/opengraph.png" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script>
+      (function(){
+        var h = window.location.hostname;
+        if (h.indexOf('haul.vin') !== -1) {
+          document.title = 'Haul.VIN - Dealer Shipping Portal';
+          var link = document.querySelector('link[rel="icon"]');
+          if (link) link.href = '/haulvin-favicon.png';
+          var m = {
+            'og:title': 'Haul.VIN - Dealer Shipping Portal',
+            'og:description': 'Ship vehicles across Canada with real-time tracking, competitive carrier bids, and full order management. Built for dealerships.',
+            'og:image': '/haulvin-logo.png',
+            'twitter:title': 'Haul.VIN - Dealer Shipping Portal',
+            'twitter:description': 'Ship vehicles across Canada with real-time tracking, competitive carrier bids, and full order management. Built for dealerships.',
+            'twitter:image': '/haulvin-logo.png'
+          };
+          for (var k in m) {
+            var sel = k.startsWith('og:') ? 'meta[property="'+k+'"]' : 'meta[name="'+k+'"]';
+            var el = document.querySelector(sel);
+            if (el) el.setAttribute('content', m[k]);
+          }
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')</script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
